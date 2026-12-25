@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{% if thread %}{{ thread.title }} · {% endif %}Threadline{% endblock %}
+{% block body %}
+<a class="skip-link" href="#main">Skip to chat</a>
+<div class="workspace">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'chat:home' %}">
+      <span class="brand-mark" aria-hidden="true">T</span> Threadline
+    </a>
+    <form method="post" action="{% url 'chat:new_thread' %}">
+      {% csrf_token %}
+      <button class="button new-chat" type="submit"><span aria-hidden="true">+</span> New chat</button>
+    </form>
+    <nav aria-label="Chat history">
+      <h2>Chat history</h2>
+      <ul>
+        {% for item in threads %}
+          <li><a href="{% url 'chat:thread' item.pk %}"
+            {% if item.pk == thread.pk %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% empty %}
+          <li class="quiet">Your chats will appear here.</li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="account-menu">
+      <span class="username">{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="button logout" type="submit">Log out</button>
+      </form>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <header class="chat-header">
+      <h1>{% if thread %}{{ thread.title }}{% else %}Your chats{% endif %}</h1>
+    </header>
+
+    {% if thread %}
+      <section class="transcript" aria-label="Conversation" tabindex="0">
+        <div class="chat-width">
+          {% for entry in transcript %}
+            <article class="message {{ entry.role }}">
+              <h2>{{ entry.get_role_display }}</h2>
+              <div class="message-text">{{ entry.content }}</div>
+            </article>
+          {% empty %}
+            <div class="empty">
+              <h2>Start a conversation</h2>
+              <p>Send a message to begin this chat.</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      <div class="composer">
+        <form method="post" class="chat-width" data-composer>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          {{ form.message.errors }}
+          <label class="visually-hidden" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+          <div class="composer-row">
+            {{ form.message }}
+            <button class="button primary" type="submit">Send</button>
+          </div>
+          <p class="send-status" role="status" hidden>Waiting for a reply…</p>
+        </form>
+      </div>
+    {% else %}
+      <section class="empty welcome">
+        <h2>Start your first chat</h2>
+        <p>Your conversations are saved so you can pick up where you left off.</p>
+        <form method="post" action="{% url 'chat:new_thread' %}">
+          {% csrf_token %}
+          <button class="button primary" type="submit">New chat</button>
+        </form>
+      </section>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
