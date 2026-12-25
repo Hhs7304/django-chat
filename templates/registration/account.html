@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="account">
+  <div class="account-card">
+    <p class="brand"><span class="brand-mark" aria-hidden="true">T</span> Threadline</p>
+    <h1>{% block heading %}{% endblock %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button primary" type="submit">{% block submit %}{% endblock %}</button>
+    </form>
+    <p class="alternate">{% block alternate %}{% endblock %}</p>
+  </div>
+</main>
+{% endblock %}
