@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Threadline{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'chat/app.css' %}">
+  <script src="{% static 'chat/app.js' %}" defer></script>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>
