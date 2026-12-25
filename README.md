@@ -1,6 +1,6 @@
-# Threadline
 
-Threadline is the first project from **AI internship Curriculum and Assignment (1) (1).xlsx**. The task in `GenAI!B15` requires a ChatGPT-like application with signup, login, chat thread history, and the ability to continue past chats. The workbook also lists the Google Python Style Guide, a Pylint score above 8, and Django tests in `GenAI!B29:B31`. [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
+
+The task in `GenAI!B15` requires a ChatGPT-like application with signup, login, chat thread history, and the ability to continue past chats. The workbook also lists the Google Python Style Guide, a Pylint score above 8, and Django tests in `GenAI!B29:B31`. [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
 
 ## Run on Windows
 
