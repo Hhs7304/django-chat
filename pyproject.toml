@@ -1,0 +1,7 @@
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.main]
+ignore = ["migrations"]
+load-plugins = ["pylint_django"]
+django-settings-module = "config.settings"
